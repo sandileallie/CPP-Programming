@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdlib>
+#include <ctime>
 #include <cmath>
 
 
@@ -431,7 +432,7 @@ void rent(){
         double c_rent = rent + vac*increase;
         double profit = occ*c_rent - occ*maint;
 
-        std::cout << profit;
+        //std::cout << profit;
 
         if(profit > maxprof){
             maxprof = profit;
@@ -439,17 +440,115 @@ void rent(){
         }
         std::cout << '\n';
     }
-   // std::cout << maxprof <<'\n';
-   // std::cout << bocc;
+   std::cout << maxprof <<'\n';
+   std::cout << bocc;
 
 
 }
 
+void ChapterSevenQuestion8();
+void ChapterSevenQuestion6();
+void ChapterSixQuestion26(double& smallP, double& mediumP, double& largeP);
+
 int main()
 {
-
-
-    rent();
+    double smallP = 1.75, mediumP = 1.90 , largeP = 2.00;
+   ChapterSixQuestion26(smallP, mediumP, largeP);
 
     return 0;
+}
+
+void ChapterSevenQuestion8(){
+    /*8. Write a program that reads in a line consisting of a student's name, Social Security number,
+    user ID, and password. The program outputs the string in which all the digits of the Social Security number,
+    and all the characters in the password are replaced by x. (The Social Security number is in the form 000-00-0000, and the user ID and the password do not contain any spaces.)
+    Your program should not use the operator [ ] to access a string element. Use the appropriate functions described in Table 7-1. */
+
+    std::string studentName = "Sandile";
+    std::string socialSecurity = "123-45-6789";
+    std::string studentNumber = "123456789";
+    std::string passWord = "987654321";
+    std::string passWord2 = "xxx xxx xxx";
+
+    passWord.swap(passWord2);
+
+    std::cout << "Student Name : " << studentName << '\n';
+    std::cout << "Social Security : " << socialSecurity << '\n';
+    std::cout << "Student Number : " << studentNumber << '\n';
+    std::cout << "PassWord : " << passWord << '\n';
+
+}
+
+void ChapterSevenQuestion6(){
+/*
+6. Write a program that uses a random number generator to generate a two
+digit positive integer and allows the user to perform one or more of the
+following operations:
+a. Double the number.
+b. Reverse the digits of the number.
+c. Raise the number to the power of 2, 3, or 4.
+d. Sum the digits of the number.
+e. If the number is a two digit number, then raise the first digit to the
+power of the second digit.
+f. If the number is a three digit number and the last digit is less than or
+equal to 4, then raise the first two digits to the power of the last digit.
+*/
+
+ srand(time(0));
+ int Num1 = rand() % 10;
+ int Num2 = rand() % 10;
+ std::cout << Num1 << " " << Num2;
+
+
+
+
+}
+
+void ChapterSixQuestion26(double& smallP, double& mediumP, double& largeP){
+/*
+26. Jason opened a coffee shop at the beach and sells coffee in three sizes: small
+(9oz), medium (12oz), and large (15oz). The cost of one small cup is $1.75,
+one medium cup is $1.90, and one large cup is $2.00. Write a menu-driven
+program that will make the coffee shop operational. Your program should
+allow the user to do the following:
+a. Buy coffee in any size and in any number of cups.
+b. At any time show the total number of cups of each size sold.
+c. At any time show the total amount of coffee sold.
+d. At any time show the total money made.
+Your program should consist of at least the following functions: a function to
+show the user how to use the program, a function to sell coffee, a function to
+show the number of cups of each size sold, a function to show the total
+amount of coffee sold, and a function to show the total money made. Your
+program should not use any global variables and special values such as coffee
+cup sizes and cost of a coffee cup must be declared as named constants.
+*/
+    std::string Size;
+    int Small = 0, Medium = 0, Large = 0;
+    int sum = 0;
+    while(Size != "#"){
+        std::cout << "Place your coffee order (small, medium, large) : " << '\n';
+        std::cin >> Size;
+        sum = sum + 1;
+
+        if(Size == "small"){
+            Small = Small + 1;
+            smallP = smallP * Small;
+        }
+        else if(Size == "medium"){
+            Medium = Medium + 1;
+            mediumP = mediumP * Medium;
+        }
+        else if (Size == "large"){
+            Large = Large + 1;
+            largeP = largeP * Large;
+        }
+    }
+
+    std::cout << "Small : "<< Small << " $" << smallP << '\n' ;
+    std::cout << "Medium : "<< Medium << " $" << mediumP<< '\n' ;
+    std::cout << "Large : "<< Large << " $" << largeP <<'\n' ;
+    std::cout << "Total number of cups : " << sum - 1 << '\n';
+    std::cout << "Total money made : $" << smallP + mediumP + largeP;
+
+
 }

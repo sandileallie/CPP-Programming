@@ -10,7 +10,7 @@
 //      <identifier>.erase(<position>/Index, noOfCharacters) --> Delet noOfCharacters starting from <position>/Index.
 //      <identifier>.find(<character>/<string>) --> Returns the index of the first occurence od <character>/<string>. If not found returns string::npos.
 //      <identifier>.find(<character>/<string>, <position>/Index) --> Same as <identifier>.find(<character>/<string>) but now it start searching
-//                                                                    from the specified <position>/Index.
+//      <identifier>.swap(<identifier2)--> swaps the contents of <identifier> and <identifier2> . <identifier> is a string variable.
 //
 //
 //
@@ -21,7 +21,17 @@
 //
 //
 
+void stringFunctions();
+void subStrings();
+
 int main(){
+
+    stringFunctions();
+
+    return 0;
+}
+
+void stringFunctions(){
 
     std::string Name = "Sandile";
 
@@ -43,8 +53,28 @@ int main(){
     std::cout <<"function --> Name.find('i') : " << Name.find('i') << '\n';
     std::cout <<"function --> Name.find('a, 5 ) : " << Name.find('a', 5) << '\n';
 
+    std::string Name2 = "Allie";
+    Name.swap(Name2);
+    std::cout << "function --> Name.swap(Name) : " << Name << '\n';
+    std::cout << "function --> Name.swap(Name2) : " << Name2 << '\n';
+}
 
+void subStrings(){
 
+    //SUB-STRINGS
+    //              Non-Empty sub_string
+    std::string alpha = "abcd";
+    std::cout << alpha.substr(1,1);
+    std::cout << '\n';
+    std::cout << '\n';
 
-    return 0;
+    //To Iterate and print out all values of the substring
+    for(int i = 0; i < alpha.length(); i++){
+        for(int x = i; x < alpha.length(); x++){
+            //std::cout << i << " " << x-i+1 << '\n' ;
+            std::cout << alpha.substr(i, x-i+1) << '\n';
+        }
+        //std::cout << '\n';
+    }
+
 }
