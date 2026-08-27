@@ -4,6 +4,24 @@
 #include <cmath>
 
 
+
+
+void ChapterSevenQuestion8();
+void ChapterSevenQuestion6();
+void ChapterSixQuestion26(double& smallP, double& mediumP, double& largeP);
+void ChapterSixQuestion29();
+void ChapterSixQuestion28();
+
+int main()
+{
+    //double smallP = 1.75, mediumP = 1.90 , largeP = 2.00;
+   //ChapterSixQuestion26(smallP, mediumP, largeP);
+
+   std::cout << ChapterSixQuestion29();
+
+    return 0;
+}
+
 void abso(){
 
     // Write a program that tells you the number that you have entered is a positive numbe, if its a negative number it returns its absolute value.
@@ -446,18 +464,6 @@ void rent(){
 
 }
 
-void ChapterSevenQuestion8();
-void ChapterSevenQuestion6();
-void ChapterSixQuestion26(double& smallP, double& mediumP, double& largeP);
-
-int main()
-{
-    double smallP = 1.75, mediumP = 1.90 , largeP = 2.00;
-   ChapterSixQuestion26(smallP, mediumP, largeP);
-
-    return 0;
-}
-
 void ChapterSevenQuestion8(){
     /*8. Write a program that reads in a line consisting of a student's name, Social Security number,
     user ID, and password. The program outputs the string in which all the digits of the Social Security number,
@@ -549,6 +555,84 @@ cup sizes and cost of a coffee cup must be declared as named constants.
     std::cout << "Large : "<< Large << " $" << largeP <<'\n' ;
     std::cout << "Total number of cups : " << sum - 1 << '\n';
     std::cout << "Total money made : $" << smallP + mediumP + largeP;
+}
 
+
+void ChapterSixQuestion29(){
+
+/*
+    29. (Pipe problem, requires trigonometry) A pipe is to be carried around
+    the right-angled corner of two intersecting corridors. Suppose that the
+    widths of the two intersecting corridors are 5 feet and 8 feet (see Figure
+    6-26). Your objective is to find the length of the longest pipe, rounded to
+    the nearest foot, that can be carried level around the right-angled corner.
+
+    Write a program that prompts the user to input the widths of both of the
+    hallways. The program then outputs the length of the longest pipe, rounded to
+    the nearest foot, that can be carried level around the right-angled corner. (Note
+    that the length of the pipe is given by l = AB + BC =8/siny +5/cosy,
+    where 0 < y < p/2.)
+*/
+
+    double width1, width2;
+
+    std::cout << "Enter width1 and width2 respectivly length1 smaller than lenght2 : " << '\n' ;
+    std::cin >> width1 >> width2;
+    std::cout << '\n';
+
+    double angle = atan(cbrt(width2/width1));
+
+    double length = (width1/cos(angle)) + (width2/sin(angle));
+
+    std::cout << "The length of the longest pipe is " << round(length);
+
+}
+
+void ChapterSixQuestion28(){
+
+/*
+
+    28. (The power station problem) A power station is on one side of a river
+    that is one-half mile wide, and a factory is eight miles downstream on the
+    other side of the river (see Figure 6-25). It costs $7 per foot to run power
+    lines over land and $9 per foot to run them under water. Your objective is
+    to determine the most economical path to lay the power line. That is,
+    determine how long the power line should run under water and how long
+    it should run over land to achieve the minimum total cost of laying the
+    power line.
+
+    Write a program that prompts the user to enter:
+    The width of the river
+    The distance of the factory downstream on the other side of the river
+    The cost of laying the power line under water
+    The cost of laying the power line over land
+    The program then outputs the length of the power line that should run
+    under water and the length that should run over land so the cost of
+    constructing the power line is at the minimum. The program should also
+    output the total cost of constructing the power line.
+
+*/
+
+    double width, distace, costRiver, costLand;
+
+    std::cout << "width of the river : ";
+    std::cin >> width ;
+    std::cout << '\n';
+
+    std::cout << "distance of the factory downstream on the other side of the river : ";
+    std::cin >> distace ;
+    std::cout << '\n';
+
+    std::cout << "cost of laying the power line under water : ";
+    std::cin >> costRiver ;
+    std::cout << '\n';
+
+    std::cout << "cost of laying the power line over land : ";
+    std::cin >> costLand ;
+    std::cout << '\n';
+
+    std::double lengthOverLand = distace - width/sqrt((pow(costRiver, 2)/pow(costLand, 2))-1);
+
+    std::cout << lengthOverLand;
 
 }

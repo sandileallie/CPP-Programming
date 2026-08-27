@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cmath>
 
 //String function I will be practicing on:
 //      <identifier>.at(index) --> Returns the element at the position specified by the index.
@@ -24,11 +25,46 @@
 void stringFunctions();
 void subStrings();
 
+bool strange(int);
+
+void test(){
+
+    /*int co;
+    for(co = 1; co <= 10; co++){
+        if(pow(floor(sqrt(co + 0.0)), 2) == co)
+            std::cout << co << " ";
+        std::cout << '\n';
+    } */
+
+
+
+
+}
+
 int main(){
 
-    stringFunctions();
+    int num = 0;
+    while(num <=29){
+        if(strange(num)){
+            std::cout << "True" << '\n';
+        }
+        else{
+            std::cout << "False" << '\n';
+        }
+        num = num + 4;
+    }
 
     return 0;
+}
+
+bool strange(int n){
+    if(n % 2 == 0 && n % 3 == 0){
+        return true;
+    }
+    else{
+        return false;
+    }
+
 }
 
 void stringFunctions(){
