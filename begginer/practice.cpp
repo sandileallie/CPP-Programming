@@ -2932,6 +2932,59 @@ int main()
 
 //print out the sum of all substrings of a string representing a number
 
+//										***LECTURE 23***
+
+
+void factorial()
+{
+    /*
+        Write a program that calculate factorial of a non negative integer N
+    */
+
+    int N;
+    cout << "Enter a positive interger : " ;
+    cin >> N;
+    cout << '\n';
+    int n = 1;
+
+    for(int i = 0; i < N; i++){
+        n = n*(i+1);
+    }
+    cout << "The factorial of " << N << " is " << n << '\n';
+}
+
+void square()
+{
+    for(int i = 1; i <= 4; i++){
+        for(int x = 1; x <= 4; x++){
+            cout << "* ";
+        }
+        cout << "*" << '\n';
+    }
+
+}
+
+int main()
+{
+        int N = 4;
+        for(int x = 1; x <= N; x++)
+        {
+            for(int i = 0; i <= x - 1 ; i++){
+            cout << "*";
+            }
+            cout << '\n';
+        }
+
+
+    return 0;
+}
+
+
+/*
+1. use nested loops to print a solid square of asterisk of size 4*4
+2. Given an integer N representing the height, use nested loops to print a right angled triangle pattern of asterisks where the i-th row has i asterisks int N=4.
+
+*/
 
 
 
