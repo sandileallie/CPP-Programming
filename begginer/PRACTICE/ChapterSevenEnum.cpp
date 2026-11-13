@@ -46,11 +46,29 @@ void userInput(){
 */
 
 
-int main(){
 
-    myFavColor = static_cast<colors>(BROWN + 1);
-    std::cout << myFavColor << '\n';
-    enumForLoop();
 
-    return 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
