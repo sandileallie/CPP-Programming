@@ -252,16 +252,7 @@ int apartment = 50;
 
 int main(){
 
-   for(int i=1; i<=5; i++){
-    for(int y = 1; y<= 5-i; y++){
-        cout << " ";
-    }
-    for(int x = 1; x <= i; x++){
-        cout << " *";
-    }
-    cout << endl;
-   }
-
+  /* 30 28 31 30 31 30 31 31 30 31 30 31*/
 
     return 0;
 }
